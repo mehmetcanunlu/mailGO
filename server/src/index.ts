@@ -13,9 +13,14 @@ app.use(
     credentials: true,
   })
 );
+// Try to connect to MongoDB, but don't block server startup
 connectDB()
   .then(() => console.log("MongoDB connected"))
-  .catch(console.error);
+  .catch((err) => {
+    console.warn("MongoDB connection failed:", err.message);
+    console.warn("Server will continue running, but database operations will fail");
+    console.warn("Please check your MONGODB_URI in .env file");
+  });
 
 app.use("/api/health", health);
 app.use("/api/categories", categories);

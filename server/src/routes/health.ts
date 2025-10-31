@@ -7,7 +7,8 @@ r.get("/", async (_req, res) => {
     await connectDB();
     return res.json({ ok: true, ts: Date.now() });
   } catch (e) {
-    return res.status(500).json({ ok: false, error: e || "db fail" });
+    const errorMessage = e instanceof Error ? e.message : "db fail";
+    return res.status(500).json({ ok: false, error: errorMessage });
   }
 });
 
